@@ -1,0 +1,53 @@
+/* BookNest theme: loads after style.css and renovates every layout and button */
+body { --card: #fffaf0; --line: #d3c3a5; --ink: #2e211b; --band: #ede3d0; }
+body.dark { --card: #2e231e; --line: #5a473a; --ink: #f1e6d2; --band: #241b17; }
+
+/* top bar */
+.navbar { position: sticky; top: 0; z-index: 10; justify-content: flex-start; gap: 14px; padding-block: 14px; background: #241a16; color: #f5f0e6; border-bottom: 3px solid #b89a62; }
+body.dark .navbar { background: #120d0b; border-color: #b89a62; }
+.logo { font-size: 28px; margin-right: auto; }
+.logo span { color: #d9bd85; }
+.nav-links { margin-right: auto; padding: 4px; gap: 4px; background: #ffffff12; border-radius: 40px; }
+
+/* buttons */
+body button:not(.face, .spine, .bn-skip) { min-height: 44px; padding: 9px 20px; font-weight: 500; border: 2px solid #6e2f35; border-radius: 8px; transition: translate .2s, box-shadow .2s, background-color .2s; }
+body button:not(.face, .spine, .bn-skip, :disabled):hover { translate: 0 -3px; box-shadow: 0 8px 16px #2e211b40; }
+body button:not(.face, .spine, .bn-skip, :disabled):active { translate: 0 0; box-shadow: none; }
+button[data-act="borrow"], button[data-act="return"], button.explore-btn, button[data-x="surprise"], form button, .card button[data-act="online"] { background: #6e2f35 !important; color: #fff8ea !important; }
+.navbar button:not(.face) { color: #f5f0e6 !important; background: transparent !important; border-color: #b89a62 !important; }
+.nav-links button:not(.face) { border-color: transparent !important; border-radius: 30px !important; }
+.nav-links button.on, #loginBtn { background: #d9bd85 !important; color: #241a16 !important; }
+
+/* page layout */
+.hero { min-height: 72vh; gap: 60px; background: var(--band); }
+h1 { font-size: clamp(44px, 7vw, 84px); }
+.description { font-size: 20px; }
+.collection { padding-block: 60px; background: var(--band); }
+#heading, .stage h2, .walk h2, .podium h2 { font-size: clamp(30px, 4vw, 44px); text-align: center; }
+#heading::after, .walk h2::after, .podium h2::after { content: ""; display: block; width: 80px; height: 4px; margin: 10px auto 0; background: #b89a62; }
+.toolbar { gap: 12px; justify-content: center; margin-top: 26px; }
+#toolbar, #discoverForm { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+input, select, textarea { min-height: 44px; border: 2px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+
+/* book cards */
+.book-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px; }
+.card { display: flex; flex-direction: column; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 22px #2e211b1a; transition: translate .3s, box-shadow .3s; }
+.card:hover { translate: 0 -8px; box-shadow: 0 20px 36px #2e211b38; }
+.card h3 { font-size: 20px; }
+.card p { margin-top: 4px; font-size: 15px; }
+.card p:last-of-type { margin-bottom: auto; padding-bottom: 8px; }
+.card button { width: 100%; margin-top: 8px; }
+
+/* lists, statistics, pop-ups */
+#panel > h3 { margin: 40px 0 14px; padding-left: 14px; border-left: 6px solid #6e2f35; font-size: 26px; }
+.row { margin-top: 10px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.row span:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.stats p { padding: 20px; text-align: center; background: var(--card); border-top: 5px solid #6e2f35; border-radius: 10px; box-shadow: 0 6px 16px #2e211b1a; }
+dialog { width: min(540px, 94vw); border-top: 8px solid #b89a62; border-radius: 14px; box-shadow: 0 30px 80px #0008; }
+dialog h3 { font-size: 26px; }
+.tile, .slip { border-radius: 12px; border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+.step { border-radius: 12px 12px 0 0; }
+.toast { font-size: 17px; border-radius: 10px; border-left: 6px solid #d9bd85; }
+@media (max-width: 700px) { .navbar { position: static; } .nav-links { order: 3; width: 100%; justify-content: center; border-radius: 12px; } .book-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .card { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .card, button { transition: none !important; } }
